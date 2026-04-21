@@ -1,0 +1,44 @@
+upgrading_to_fusion:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: marine-bison-326413  # Replace this with your Google Cloud Project ID
+      dataset: dbt_trouze     # This stays the same as your original schema name
+      threads: 4
+      location: US             # Or your preferred region (e.g., 'asia-southeast1' for Jakarta)
+      
+    fusion_dev:
+      type: bigquery
+      method: oauth
+      project: marine-bison-326413  # Replace this with your Google Cloud Project ID
+      dataset: fusion_dev
+      threads: 4
+      location: US
+
+# upgrading_to_fusion:
+#   target: dev
+#   outputs:
+#     dev:
+#       type: snowflake
+#       account: "{{ env_var('ACCOUNT') }}"
+
+#       user: "{{ env_var('USER') }}"
+#       password: "{{ env_var('PASSWORD') }}" # enter password you used to signup for Snowflake demo account here
+#       role: ACCOUNTADMIN
+      
+#       database: snowflake_learning_db
+#       warehouse: compute_wh
+#       schema: dbt_trouze
+#     fusion_dev:
+#       type: snowflake
+#       account: "{{ env_var('ACCOUNT') }}"
+
+#       user: "{{ env_var('USER') }}"
+#       password: "{{ env_var('PASSWORD') }}" # enter password you used to signup for Snowflake demo account here
+#       role: ACCOUNTADMIN
+      
+#       database: snowflake_learning_db
+#       warehouse: compute_wh
+#       schema: fusion_dev

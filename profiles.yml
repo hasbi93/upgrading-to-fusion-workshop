@@ -1,22 +1,3 @@
-upgrading_to_fusion:
-  target: dev
-  outputs:
-    dev:
-      type: bigquery
-      method: oauth
-      project: marine-bison-326413  # Replace this with your Google Cloud Project ID
-      dataset: dbt_trouze     # This stays the same as your original schema name
-      threads: 4
-      location: US             # Or your preferred region (e.g., 'asia-southeast1' for Jakarta)
-      
-    fusion_dev:
-      type: bigquery
-      method: oauth
-      project: marine-bison-326413  # Replace this with your Google Cloud Project ID
-      dataset: fusion_dev
-      threads: 4
-      location: US
-
 # upgrading_to_fusion:
 #   target: dev
 #   outputs:
@@ -42,3 +23,14 @@ upgrading_to_fusion:
 #       database: snowflake_learning_db
 #       warehouse: compute_wh
 #       schema: fusion_dev
+upgrading_to_fusion:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      threads: 16
+      database: marine-bison-326413
+      schema: dbt_data_platform
+      method: oauth
+      location: US
+      dataproc_batch: null
