@@ -3,23 +3,11 @@ upgrading_to_fusion:
   outputs:
     dev:
       type: snowflake
-      account: "{{ env_var('ACCOUNT') }}"
-
-      user: "{{ env_var('USER') }}"
-      password: "{{ env_var('PASSWORD') }}" # enter password you used to signup for Snowflake demo account here
-      role: ACCOUNTADMIN
-      
+      threads: 16
+      account: DIXXYOX-YOB25206
+      user: MUHAMMADHASBIMAILUGMACCOUNT
       database: snowflake_learning_db
       warehouse: compute_wh
       schema: dbt_trouze
-    fusion_dev:
-      type: snowflake
-      account: "{{ env_var('ACCOUNT') }}"
-
-      user: "{{ env_var('USER') }}"
-      password: "{{ env_var('PASSWORD') }}" # enter password you used to signup for Snowflake demo account here
+      password: xGUfMB86BQz5y2R
       role: ACCOUNTADMIN
-      
-      database: snowflake_learning_db
-      warehouse: compute_wh
-      schema: fusion_dev
